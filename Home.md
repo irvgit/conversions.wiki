@@ -8,12 +8,12 @@ This library implements all conversions as functions/callables allowing for dire
 
 Without this library:
 ```cpp
-std::views::transform(range, [](auto&& a) { return t{a}; }));
+range | std::views::transform([](auto&& a) { return t{a}; }));
 ```
 
 With this library:
 ```cpp
-std::views::transform(range, braced_functional_cast<t>));
+range | std::views::transform(braced_functional_cast<t>));
 ```
 
 # Documentation
